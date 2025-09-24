@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>F200 Fundamentals of Data Analytics</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+            color: #1f2937;
+        }
+        .container-main {
+            max-width: 960px;
+            margin: auto;
+        }
+        .section-box {
+            background-color: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            border: 1px solid #e5e7eb;
+        }
+        .quiz-question {
+            margin-bottom: 1.5rem;
+            padding: 1.5rem;
+            background-color: #f9fafb;
+            border-radius: 8px;
+        }
+        .feedback {
+            margin-top: 1rem;
+            padding: 1rem;
+            border-radius: 8px;
+            font-weight: 500;
+        }
+        .feedback.correct {
+            background-color: #d1fae5;
+            color: #065f46;
+        }
+        .feedback.incorrect {
+            background-color: #fee2e2;
+            color: #991b1b;
+        }
+        .details-summary {
+            cursor: pointer;
+            list-style: none;
+        }
+        .details-summary::-webkit-details-marker {
+            display: none;
+        }
+        /* Modal styling */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 100;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.6);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+        .modal-content {
+            position: relative;
+            background-color: #fefefe;
+            margin: 5% auto;
+            padding: 1.5rem;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 800px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.25);
+        }
+        .modal-close {
+            color: #aaa;
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 28px;
+            font-weight: bold;
+        }
+        .modal-close:hover,
+        .modal-close:focus {
+            color: #000;
+            text-decoration: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <!-- Header Section -->
+    <header class="bg-indigo-600 text-white py-8 px-4 md:px-8 rounded-xl shadow-lg mb-8">
+        <div class="container-main">
+            <h1 class="text-3xl md:text-5xl font-extrabold tracking-tight text-center">Fundamentals of Data Analytics</h1>
+            <p class="mt-2 text-center text-lg md:text-xl font-light">Your interactive guide to data assurance, gathering, and storage.</p>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="bg-white p-4 rounded-xl shadow-md sticky top-0 z-50 mb-8">
+        <div class="container-main">
+            <ul class="flex flex-wrap justify-around text-center text-sm md:text-base font-semibold">
+                <li><a href="#data-assurance" class="block p-2 rounded-lg hover:bg-gray-100 transition-colors">Data Assurance</a></li>
+                <li><a href="#data-gathering" class="block p-2 rounded-lg hover:bg-gray-100 transition-colors">Data Gathering</a></li>
+                <li><a href="#storage" class="block p-2 rounded-lg hover:bg-gray-100 transition-colors">Storage</a></li>
+                <li><a href="#transformation" class="block p-2 rounded-lg hover:bg-gray-100 transition-colors">Transformation</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container-main">
+
+        <!-- Data Assurance Section -->
+        <section id="data-assurance" class="section-box">
+            <h2 class="text-3xl font-bold mb-6 text-indigo-700">Topic 1: Data Assurance</h2>
+            <p class="mb-6 text-gray-700">Data assurance is crucial for any organization to make informed decisions. It involves ensuring that data is valid and correct. Let's explore the key aspects.</p>
+
+            <!-- Mini Presentation -->
+            <details class="mb-6 p-4 bg-purple-50 rounded-lg border border-purple-200">
+                <summary class="details-summary text-xl font-semibold text-purple-800 flex items-center justify-between">
+                    <span>Mini Presentation: Key Concepts</span>
+                    <svg class="h-6 w-6 transform details-summary-arrow" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                    </svg>
+                </summary>
+                <div class="mt-4 text-purple-900 leading-relaxed">
+                    <p class="mb-2"><strong>Accuracy:</strong> Data should be as close as possible to a real-life value. Inaccurate data can lead to minor or catastrophic errors, from incorrect stock levels to plane crashes.</p>
+                    <p class="mb-2"><strong>Quality:</strong> Data is "fit for purpose." High-quality data is reliable and trustworthy, even if not perfect. Poor quality data, like an incorrect postcode, can cause problems.</p>
+                    <p class="mb-2"><strong>Redundancy:</strong> Keeping multiple copies of data to protect against loss or corruption. Intentional redundancy (backups) is good, but unintentional redundancy (duplicate records) can cause inconsistencies.</p>
+                    <p class="mb-2"><strong>Reliability:</strong> Data that is consistently accurate over time. A faulty sensor that sometimes fails or provides wrong readings is unreliable.</p>
+                    <p class="mb-2"><strong>Timeliness:</strong> Data must be available when it's needed. Real-time stock levels on a website are a perfect example, as outdated data can lead to frustrated customers.</p>
+                    <p class="mb-2"><strong>Validation:</strong> The process of checking that data meets predefined criteria (e.g., format, range, length). This is usually done upon input to reduce errors.</p>
+                    <p class="mb-2"><strong>Validity:</strong> Whether the data is relevant for its intended purpose. Data can be correct but invalid. For example, knowing a sales total for a day doesn't help understand demand changes during the day.</p>
+                    <p class="mb-2"><strong>Verification:</strong> The process of reviewing data to remove errors, often by comparing it to a trusted source (e.g., double-entry, proofreading).</p>
+                </div>
+            </details>
+
+            <!-- Further Information -->
+            <h3 class="text-2xl font-semibold mt-8 mb-4">Further Information</h3>
+            <ul class="list-disc list-inside space-y-2 text-blue-600">
+                <li><a href="#" class="hover:underline video-link" data-video-url="https://www.youtube.com/embed/n3o-s9_J0A0?autoplay=1">Video: What is Data Quality?</a></li>
+                <li><a href="#" class="hover:underline">Article: The Importance of Data Verification vs. Validation (Placeholder)</a></li>
+            </ul>
+
+            <!-- End-of-Topic Assessment -->
+            <div id="quiz-assurance" class="mt-8">
+                <h3 class="text-2xl font-bold mb-4 text-green-700">End-of-Topic Assessment</h3>
+                <form id="form-assurance">
+                    <div class="quiz-question">
+                        <p class="font-semibold mb-2">1. Which data assurance aspect is concerned with whether the data is relevant for a specific business need?</p>
+                        <ul class="space-y-2">
+                            <li><label><input type="radio" name="q1" value="A" class="mr-2"> Accuracy</label></li>
+                            <li><label><input type="radio" name="q1" value="B" class="mr-2"> Validity</label></li>
+                            <li><label><input type="radio" name="q1" value="C" class="mr-2"> Timeliness</label></li>
+                            <li><label><input type="radio" name="q1" value="D" class="mr-2"> Reliability</label></li>
+                        </ul>
+                        <div id="feedback-q1" class="feedback hidden"></div>
+                    </div>
+                    
+                    <div class="quiz-question">
+                        <p class="font-semibold mb-2">2. What is the process of checking if a numeric value is within a correct range?</p>
+                        <ul class="space-y-2">
+                            <li><label><input type="radio" name="q2" value="A" class="mr-2"> Verification</label></li>
+                            <li><label><input type="radio" name="q2" value="B" class="mr-2"> Redundancy</label></li>
+                            <li><label><input type="radio" name="q2" value="C" class="mr-2"> Validation</label></li>
+                            <li><label><input type="radio" name="q2" value="D" class="mr-2"> Timeliness</label></li>
+                        </ul>
+                        <div id="feedback-q2" class="feedback hidden"></div>
+                    </div>
+                    
+                    <button type="button" onclick="checkAnswers('assurance')" class="bg-indigo-600 text-white py-2 px-6 rounded-lg font-bold shadow-md hover:bg-indigo-700 transition-colors">Submit Answers</button>
+                    <div id="score-assurance" class="mt-4 font-bold text-lg"></div>
+                </form>
+            </div>
+        </section>
+
+        <!-- Data Gathering Section -->
+        <section id="data-gathering" class="section-box">
+            <h2 class="text-3xl font-bold mb-6 text-indigo-700">Topic 2: Data Gathering</h2>
+            <p class="mb-6 text-gray-700">Data gathering is the process of collecting relevant data to answer a specific question. There are various methods, each with its own benefits and limitations.</p>
+
+            <!-- Mini Presentation -->
+            <details class="mb-6 p-4 bg-purple-50 rounded-lg border border-purple-200">
+                <summary class="details-summary text-xl font-semibold text-purple-800 flex items-center justify-between">
+                    <span>Mini Presentation: Methods and Factors</span>
+                    <svg class="h-6 w-6 transform details-summary-arrow" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                    </svg>
+                </summary>
+                <div class="mt-4 text-purple-900 leading-relaxed">
+                    <p class="mb-2"><strong>Methods:</strong></p>
+                    <ul class="list-disc list-inside pl-4 mb-4">
+                        <li><strong>Documents and Records:</strong> Accessing existing historical data.</li>
+                        <li><strong>Focus Groups & Interviews:</strong> Collecting qualitative opinions and ideas.</li>
+                        <li><strong>Observations:</strong> Watching people use a product.</li>
+                        <li><strong>Online & Transactional Tracking:</strong> Automatic collection of quantitative data on user behavior.</li>
+                        <li><strong>Questionnaires & Surveys:</strong> A common way to get information from a large group.</li>
+                        <li><strong>Social Media Monitoring:</strong> Judging trends and public opinion.</li>
+                        <li><strong>Verbal Histories:</strong> Personal recollections that may contain unique details.</li>
+                    </ul>
+                    <p class="mb-2"><strong>Factors influencing effectiveness:</strong></p>
+                    <ul class="list-disc list-inside pl-4">
+                        <li><strong>Defining requirements:</strong> You must know what the data is for before you collect it.</li>
+                        <li><strong>Defining relevant data:</strong> Pinpointing exactly what information is needed to avoid wasting time.</li>
+                        <li><strong>Avoiding bias:</strong> Ensuring collected data isn't distorted by prejudice or external factors, such as an interviewer's influence.</li>
+                    </ul>
+                </div>
+            </details>
+
+            <!-- Further Information -->
+            <h3 class="text-2xl font-semibold mt-8 mb-4">Further Information</h3>
+            <ul class="list-disc list-inside space-y-2 text-blue-600">
+                <li><a href="#" class="hover:underline video-link" data-video-url="https://www.youtube.com/embed/E-0t47jM_9g?autoplay=1">Video: Quantitative vs. Qualitative Data</a></li>
+                <li><a href="#" class="hover:underline">Article: How to Conduct Effective Surveys (Placeholder)</a></li>
+            </ul>
+
+            <!-- End-of-Topic Assessment -->
+            <div id="quiz-gathering" class="mt-8">
+                <h3 class="text-2xl font-bold mb-4 text-green-700">End-of-Topic Assessment</h3>
+                <form id="form-gathering">
+                    <div class="quiz-question">
+                        <p class="font-semibold mb-2">1. What is the primary benefit of online tracking as a data gathering method?</p>
+                        <ul class="space-y-2">
+                            <li><label><input type="radio" name="q1" value="A" class="mr-2"> It provides detailed explanations of user actions.</label></li>
+                            <li><label><input type="radio" name="q1" value="B" class="mr-2"> It is a good way to collect qualitative data.</label></li>
+                            <li><label><input type="radio" name="q1" value="C" class="mr-2"> Data is collected automatically.</label></li>
+                            <li><label><input type="radio" name="q1" value="D" class="mr-2"> It is a time-consuming but reliable method.</label></li>
+                        </ul>
+                        <div id="feedback-q1" class="feedback hidden"></div>
+                    </div>
+
+                    <div class="quiz-question">
+                        <p class="font-semibold mb-2">2. What is a key limitation of focus groups and interviews?</p>
+                        <ul class="space-y-2">
+                            <li><label><input type="radio" name="q2" value="A" class="mr-2"> They are very difficult to set up.</label></li>
+                            <li><label><input type="radio" name="q2" value="B" class="mr-2"> They are very time-consuming to collect data.</label></li>
+                            <li><label><input type="radio" name="q2" value="C" class="mr-2"> The data is always inaccurate.</label></li>
+                            <li><label><input type="radio" name="q2" value="D" class="mr-2"> They do not provide any qualitative data.</label></li>
+                        </ul>
+                        <div id="feedback-q2" class="feedback hidden"></div>
+                    </div>
+
+                    <button type="button" onclick="checkAnswers('gathering')" class="bg-indigo-600 text-white py-2 px-6 rounded-lg font-bold shadow-md hover:bg-indigo-700 transition-colors">Submit Answers</button>
+                    <div id="score-gathering" class="mt-4 font-bold text-lg"></div>
+                </form>
+            </div>
+        </section>
+
+        <!-- Storage Section -->
+        <section id="storage" class="section-box">
+            <h2 class="text-3xl font-bold mb-6 text-indigo-700">Topic 3: Storage</h2>
+            <p class="mb-6 text-gray-700">Data must be stored securely and be easily accessible. It can be in different states and stored using various methods, each suited for a different purpose.</p>
+
+            <!-- Mini Presentation -->
+            <details class="mb-6 p-4 bg-purple-50 rounded-lg border border-purple-200">
+                <summary class="details-summary text-xl font-semibold text-purple-800 flex items-center justify-between">
+                    <span>Mini Presentation: Data States & Storage Types</span>
+                    <svg class="h-6 w-6 transform details-summary-arrow" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                    </svg>
+                </summary>
+                <div class="mt-4 text-purple-900 leading-relaxed">
+                    <p class="mb-2"><strong>Data States:</strong></p>
+                    <ul class="list-disc list-inside pl-4 mb-4">
+                        <li><strong>In Transit:</strong> Data moving from one system to another (e.g., over a network).</li>
+                        <li><strong>At Rest:</strong> Data stored on a hard drive; it is stable and not being processed.</li>
+                        <li><strong>In Use:</strong> Data actively being accessed and processed in a system's memory.</li>
+                    </ul>
+                    <p class="mb-2"><strong>On-site Storage Types:</strong></p>
+                    <ul class="list-disc list-inside pl-4 mb-4">
+                        <li><strong>File:</strong> Hierarchical storage in folders, familiar to users. Good for small numbers of files.</li>
+                        <li><strong>Block:</strong> Divides files into blocks with a unique index. High performance, ideal for large databases and virtual machines.</li>
+                        <li><strong>Object:</strong> Stores data in a flat structure with metadata. Ideal for large volumes of unstructured data like photos and videos.</li>
+                    </ul>
+                    <p class="mb-2"><strong>Cloud Storage Types:</strong></p>
+                    <ul class="list-disc list-inside pl-4">
+                        <li><strong>Public:</strong> Provided by external organizations (e.g., Dropbox). Easy to use and scalable, but less control.</li>
+                        <li><strong>Private:</strong> Fully controlled by the organization for highly sensitive data. Very costly.</li>
+                        <li><strong>Community:</strong> Shared by a group of organizations with similar needs.</li>
+                        <li><strong>Hybrid:</strong> A combination of on-site and public cloud storage.</li>
+                    </ul>
+                </div>
+            </details>
+
+            <!-- Further Information -->
+            <h3 class="text-2xl font-semibold mt-8 mb-4">Further Information</h3>
+            <ul class="list-disc list-inside space-y-2 text-blue-600">
+                <li><a href="#" class="hover:underline video-link" data-video-url="https://www.youtube.com/embed/QJ-sA-6G-wA?autoplay=1">Video: Cloud Storage vs. On-Premise</a></li>
+                <li><a href="#" class="hover:underline">Article: Block, File, and Object Storage Explained (Placeholder)</a></li>
+            </ul>
+
+            <!-- End-of-Topic Assessment -->
+            <div id="quiz-storage" class="mt-8">
+                <h3 class="text-2xl font-bold mb-4 text-green-700">End-of-Topic Assessment</h3>
+                <form id="form-storage">
+                    <div class="quiz-question">
+                        <p class="font-semibold mb-2">1. Which type of storage is best suited for storing large volumes of unstructured data like video files?</p>
+                        <ul class="space-y-2">
+                            <li><label><input type="radio" name="q1" value="A" class="mr-2"> File Storage</label></li>
+                            <li><label><input type="radio" name="q1" value="B" class="mr-2"> Block Storage</label></li>
+                            <li><label><input type="radio" name="q1" value="C" class="mr-2"> Object Storage</label></li>
+                            <li><label><input type="radio" name="q1" value="D" class="mr-2"> Portable Storage</label></li>
+                        </ul>
+                        <div id="feedback-q1" class="feedback hidden"></div>
+                    </div>
+
+                    <div class="quiz-question">
+                        <p class="font-semibold mb-2">2. What is the main benefit of using a hybrid cloud setup?</p>
+                        <ul class="space-y-2">
+                            <li><label><input type="radio" name="q2" value="A" class="mr-2"> It is the cheapest option for all data types.</label></li>
+                            <li><label><input type="radio" name="q2" value="B" class="mr-2"> It gives full control over all data while being flexible.</label></li>
+                            <li><label><input type="radio" name="q2" value="C" class="mr-2"> It allows for sensitive data to be kept on-site while using the cloud for less-sensitive data.</label></li>
+                            <li><label><input type="radio" name="q2" value="D" class="mr-2"> It eliminates the need for any on-premise hardware.</label></li>
+                        </ul>
+                        <div id="feedback-q2" class="feedback hidden"></div>
+                    </div>
+
+                    <button type="button" onclick="checkAnswers('storage')" class="bg-indigo-600 text-white py-2 px-6 rounded-lg font-bold shadow-md hover:bg-indigo-700 transition-colors">Submit Answers</button>
+                    <div id="score-storage" class="mt-4 font-bold text-lg"></div>
+                </form>
+            </div>
+        </section>
+
+        <!-- Data Transformation Section -->
+        <section id="transformation" class="section-box">
+            <h2 class="text-3xl font-bold mb-6 text-indigo-700">Topic 4: Data Transformation</h2>
+            <p class="mb-6 text-gray-700">Before data can be analyzed, it often needs to be cleaned and prepared. This is the process of data transformation, which includes data wrangling and maintenance.</p>
+
+            <!-- Mini Presentation -->
+            <details class="mb-6 p-4 bg-purple-50 rounded-lg border border-purple-200">
+                <summary class="details-summary text-xl font-semibold text-purple-800 flex items-center justify-between">
+                    <span>Mini Presentation: Wrangling & Maintenance</span>
+                    <svg class="h-6 w-6 transform details-summary-arrow" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                    </svg>
+                </summary>
+                <div class="mt-4 text-purple-900 leading-relaxed">
+                    <p class="mb-2"><strong>Data Wrangling:</strong> The general term for processing raw data to make it suitable for use. Examples include:</p>
+                    <ul class="list-disc list-inside pl-4 mb-4">
+                        <li><strong>Merging:</strong> Combining multiple datasets.</li>
+                        <li><strong>Cleaning:</strong> Removing duplicates, empty records, or incorrect data.</li>
+                        <li><strong>Converting:</strong> Standardizing data formats, like converting imperial to metric measurements.</li>
+                    </ul>
+                    <p class="mb-2"><strong>Data Maintenance:</strong> Regular checks on data to find and correct inconsistencies. This ensures data quality is maintained over time and helps prevent data loss or corruption due to equipment or software failures.</p>
+                </div>
+            </details>
+
+            <!-- Further Information -->
+            <h3 class="text-2xl font-semibold mt-8 mb-4">Further Information</h3>
+            <ul class="list-disc list-inside space-y-2 text-blue-600">
+                <li><a href="#" class="hover:underline video-link" data-video-url="https://www.youtube.com/embed/Y0fB7gW13o8?autoplay=1">Video: An Introduction to Data Wrangling</a></li>
+                <li><a href="#" class="hover:underline">Article: The Importance of Data Cleansing (Placeholder)</a></li>
+            </ul>
+
+            <!-- End-of-Topic Assessment -->
+            <div id="quiz-transformation" class="mt-8">
+                <h3 class="text-2xl font-bold mb-4 text-green-700">End-of-Topic Assessment</h3>
+                <form id="form-transformation">
+                    <div class="quiz-question">
+                        <p class="font-semibold mb-2">1. What is the purpose of data wrangling?</p>
+                        <ul class="space-y-2">
+                            <li><label><input type="radio" name="q1" value="A" class="mr-2"> To store data in a database.</label></li>
+                            <li><label><input type="radio" name="q1" value="B" class="mr-2"> To make raw data suitable for analysis.</label></li>
+                            <li><label><input type="radio" name="q1" value="C" class="mr-2"> To collect data from different sources.</label></li>
+                            <li><label><input type="radio" name="q1" value="D" class="mr-2"> To visualize data with graphs.</label></li>
+                        </ul>
+                        <div id="feedback-q1" class="feedback hidden"></div>
+                    </div>
+
+                    <div class="quiz-question">
+                        <p class="font-semibold mb-2">2. Why is data maintenance important?</p>
+                        <ul class="space-y-2">
+                            <li><label><input type="radio" name="q2" value="A" class="mr-2"> It is only necessary for small datasets.</label></li>
+                            <li><label><input type="radio" name="q2" value="B" class="mr-2"> It ensures data quality is maintained over time.</label></li>
+                            <li><label><input type="radio" name="q2" value="C" class="mr-2"> It automatically backs up data to the cloud.</label></li>
+                            <li><label><input type="radio" name="q2" value="D" class="mr-2"> It prevents all data loss and corruption.</label></li>
+                        </ul>
+                        <div id="feedback-q2" class="feedback hidden"></div>
+                    </div>
+
+                    <button type="button" onclick="checkAnswers('transformation')" class="bg-indigo-600 text-white py-2 px-6 rounded-lg font-bold shadow-md hover:bg-indigo-700 transition-colors">Submit Answers</button>
+                    <div id="score-transformation" class="mt-4 font-bold text-lg"></div>
+                </form>
+            </div>
+        </section>
+
+    </main>
+    
+    <!-- The Video Modal -->
+    <div id="video-modal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <h3 id="video-title" class="text-xl font-bold text-gray-800 mb-4"></h3>
+            <div class="video-container relative" style="padding-top: 56.25%;">
+                <iframe id="video-player" class="absolute top-0 left-0 w-full h-full rounded-lg" src="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+        </div>
+    </div>
+
+
+    <script>
+        // Global object to store correct answers
+        const correctAnswers = {
+            'assurance': ['B', 'C'],
+            'gathering': ['C', 'B'],
+            'storage': ['C', 'C'],
+            'transformation': ['B', 'B'],
+        };
+
+        function checkAnswers(topic) {
+            const form = document.getElementById(`form-${topic}`);
+            let score = 0;
+
+            // Loop through each question in the form
+            for (let i = 1; i <= correctAnswers[topic].length; i++) {
+                const questionName = `q${i}`;
+                const selectedAnswer = form.querySelector(`input[name="${questionName}"]:checked`);
+                const feedbackDiv = document.getElementById(`feedback-${questionName}`);
+
+                // Hide any previous feedback
+                feedbackDiv.classList.add('hidden');
+                
+                if (selectedAnswer) {
+                    const isCorrect = selectedAnswer.value === correctAnswers[topic][i - 1];
+
+                    if (isCorrect) {
+                        score++;
+                        feedbackDiv.textContent = 'Correct! Great job.';
+                        feedbackDiv.classList.remove('incorrect', 'hidden');
+                        feedbackDiv.classList.add('correct');
+                    } else {
+                        feedbackDiv.textContent = 'Incorrect. The correct answer is ' + correctAnswers[topic][i - 1] + '. ' + getDetailedFeedback(topic, i, correctAnswers[topic][i-1]);
+                        feedbackDiv.classList.remove('correct', 'hidden');
+                        feedbackDiv.classList.add('incorrect');
+                    }
+                } else {
+                    feedbackDiv.textContent = 'Please select an answer.';
+                    feedbackDiv.classList.remove('correct', 'hidden');
+                    feedbackDiv.classList.add('incorrect');
+                }
+            }
+
+            const scoreDiv = document.getElementById(`score-${topic}`);
+            scoreDiv.textContent = `Your score: ${score} out of ${correctAnswers[topic].length}`;
+        }
+
+        function getDetailedFeedback(topic, questionNumber, correctAnswer) {
+            if (topic === 'assurance') {
+                if (questionNumber === 1) {
+                    return 'Validity is about relevance. Data can be accurate, but if it doesn\'t answer the business question, it is not valid.';
+                }
+                if (questionNumber === 2) {
+                    return 'Validation checks data against predefined criteria like range and format, which is exactly what a range check does.';
+                }
+            }
+            if (topic === 'gathering') {
+                if (questionNumber === 1) {
+                    return 'Online tracking is valuable because it automatically collects quantitative data on user behavior without direct human intervention.';
+                }
+                if (questionNumber === 2) {
+                    return 'Focus groups and interviews are powerful for qualitative data but are known for being very time-consuming and can be prone to bias.';
+                }
+            }
+            if (topic === 'storage') {
+                if (questionNumber === 1) {
+                    return 'Object storage is specifically designed for large volumes of unstructured data and stores it in a flat structure with associated metadata.';
+                }
+                if (questionNumber === 2) {
+                    return 'A hybrid cloud allows organizations to get the best of both worlds by keeping sensitive data on-site while using the public cloud for less-sensitive data, balancing control and flexibility.';
+                }
+            }
+            if (topic === 'transformation') {
+                if (questionNumber === 1) {
+                    return 'Data wrangling is the overarching process of cleaning, merging, and standardizing raw data to make it ready and usable for analysis.';
+                }
+                if (questionNumber === 2) {
+                    return 'Data maintenance is crucial for ongoing data quality. By running regular checks, organizations can find and correct inconsistencies that might arise over time.';
+                }
+            }
+            return '';
+        }
+
+        // Smooth scrolling for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                // Check if the href is a valid ID selector (not just '#')
+                if (href && href !== '#') {
+                    const targetElement = document.querySelector(href);
+                    if (targetElement) {
+                        e.preventDefault();
+                        targetElement.scrollIntoView({
+                            behavior: 'smooth'
+                        });
+                    }
+                }
+            });
+        });
+
+        // Video modal functionality
+        const modal = document.getElementById('video-modal');
+        const modalCloseBtn = document.querySelector('.modal-close');
+        const videoPlayer = document.getElementById('video-player');
+        const videoTitle = document.getElementById('video-title');
+
+        document.querySelectorAll('.video-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const videoURL = this.getAttribute('data-video-url');
+                const title = this.textContent.replace('Video: ', '');
+                
+                if (videoURL) {
+                    videoPlayer.src = videoURL;
+                    videoTitle.textContent = title;
+                    modal.style.display = 'block';
+                }
+            });
+        });
+
+        modalCloseBtn.addEventListener('click', () => {
+            modal.style.display = 'none';
+            videoPlayer.src = ''; // Stop the video
+        });
+
+        window.addEventListener('click', (event) => {
+            if (event.target === modal) {
+                modal.style.display = 'none';
+                videoPlayer.src = ''; // Stop the video
+            }
+        });
+
+    </script>
+</body>
+</html>
